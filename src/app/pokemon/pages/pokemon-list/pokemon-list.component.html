@@ -1,0 +1,90 @@
+<div class="pokemon-list-container">
+  <div class="list-header">
+    <div class="header-content">
+      <h2 class="list-title">
+        <mat-icon>catching_pokemon</mat-icon>
+        Explorar Pokémon
+      </h2>
+      <p class="list-subtitle">Descubre y captura tus favoritos</p>
+    </div>
+
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-icon matPrefix class="search-icon">search</mat-icon>
+      <input
+        matInput
+        [formControl]="searchControl"
+        placeholder="Pikachu, Charizard, Mewtwo..."
+      />
+      <button
+        *ngIf="searchControl.value"
+        matSuffix
+        mat-icon-button
+        aria-label="Limpiar"
+        (click)="clearSearch()"
+        class="clear-button"
+      >
+        <mat-icon>close</mat-icon>
+      </button>
+    </mat-form-field>
+
+    <div class="search-status" *ngIf="isSearching">
+      <mat-spinner diameter="20"></mat-spinner>
+      <span>Buscando pokémones...</span>
+    </div>
+  </div>
+
+  <mat-progress-bar
+    *ngIf="isLoading"
+    mode="indeterminate"
+    class="loading-bar"
+  ></mat-progress-bar>
+
+  <div class="pokemon-grid-wrapper" *ngIf="!isLoading">
+    <div class="pokemon-grid" *ngIf="pokemons.length > 0">
+      <div
+        *ngFor="let p of pokemons; let i = index; trackBy: trackById"
+        class="grid-item"
+      >
+        <pokemon-card
+          [pokemon]="p"
+          [isFavorite]="favoriteIds.has(p.id)"
+          (details)="openPokemonDetails(p)"
+          (toggleFavorite)="onToggleFavorite($event)"
+        ></pokemon-card>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="!pokemons.length">
+      <mat-icon class="empty-icon">catching_pokemon</mat-icon>
+      <h3>No se encontraron Pokémon</h3>
+      <p *ngIf="searchControl.value">
+        No hay resultados para "<strong>{{ searchControl.value }}</strong
+        >"
+      </p>
+      <p *ngIf="!searchControl.value">
+        No hay Pokémon disponibles en este momento
+      </p>
+      <button
+        mat-raised-button
+        color="primary"
+        (click)="clearSearch()"
+        *ngIf="searchControl.value"
+        class="retry-button"
+      >
+        <mat-icon>refresh</mat-icon>
+        Limpiar búsqueda
+      </button>
+    </div>
+  </div>
+
+  <div class="paginator-wrapper" *ngIf="pokemons.length > 0">
+    <mat-paginator
+      [length]="totalPokemons"
+      [pageSize]="pageSize"
+      [pageSizeOptions]="[10, 20, 30, 50]"
+      (page)="changePage($event)"
+      showFirstLastButtons
+    >
+    </mat-paginator>
+  </div>
+</div>

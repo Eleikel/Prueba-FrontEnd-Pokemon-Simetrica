@@ -1,0 +1,92 @@
+.edit-alias-container {
+  padding: 40px 24px;
+  max-width: 500px;
+  margin: 0 auto;
+
+  @media (max-width: 768px) {
+    padding: 24px 16px;
+  }
+}
+
+.edit-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.card-header {
+  position: relative;
+  padding: 24px;
+  border-bottom: 1px solid #f1f3f5;
+
+  .back-button {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #636e72;
+
+    &:hover {
+      color: #f83434;
+      background-color: rgba(252, 50, 4, 0.1);
+    }
+  }
+
+  .header-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #2d3436;
+    margin: 0;
+    text-align: center;
+  }
+}
+
+.edit-form {
+  padding: 32px 24px;
+
+  .alias-field {
+    width: 100%;
+    margin-bottom: 24px;
+
+    ::ng-deep {
+      .mat-mdc-text-field-wrapper {
+        background: #f8f9fa;
+      }
+
+      &.mat-focused {
+
+        .mdc-notched-outline__leading,
+        .mdc-notched-outline__notch,
+        .mdc-notched-outline__trailing {
+          border-color: #667eea !important;
+        }
+      }
+
+      .mat-mdc-form-field-error {
+        font-size: 12px;
+      }
+    }
+
+    input {
+      font-size: 16px;
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+
+    @media (max-width: 480px) {
+      flex-direction: column-reverse;
+
+      button {
+        width: 100%;
+      }
+    }
+
+
+
+  }
+}

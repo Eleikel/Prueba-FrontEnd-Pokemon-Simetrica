@@ -1,0 +1,50 @@
+<div class="edit-alias-container">
+  <div class="edit-card">
+    <div class="card-header">
+      <button mat-icon-button class="back-button" routerLink="/favoritos">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+
+      <h2 class="header-title">Editar Alias</h2>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="save()" class="edit-form">
+      <mat-form-field appearance="outline" class="alias-field">
+        <mat-label>Alias del Pokémon</mat-label>
+        <input
+          matInput
+          formControlName="alias"
+          placeholder="Escribe un nuevo alias..."
+        />
+
+        <mat-error *ngIf="form.controls['alias'].hasError('required')">
+          El alias es obligatorio
+        </mat-error>
+
+        <mat-error *ngIf="form.controls['alias'].hasError('minlength')">
+          Debe tener al menos 3 caracteres
+        </mat-error>
+
+        <mat-error *ngIf="form.controls['alias'].hasError('pattern')">
+          No se permiten caracteres especiales
+        </mat-error>
+      </mat-form-field>
+
+      <div class="form-actions">
+        <button mat-button type="button" routerLink="/favoritos">
+          Cancelar
+        </button>
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="form.invalid"
+          class="save-button"
+        >
+          Guardar
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

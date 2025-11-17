@@ -1,0 +1,82 @@
+<div class="pokemon-modal">
+  <button mat-icon-button class="close-button" mat-dialog-close>
+    <mat-icon>close</mat-icon>
+  </button>
+
+  <div mat-dialog-content class="modal-content">
+    <div class="pokemon-header">
+      <div class="pokemon-id">#{{ data.id.toString().padStart(3, "0") }}</div>
+      <h1 class="pokemon-name">{{ data.name | titlecase }}</h1>
+      <div class="pokemon-types">
+        <span
+          class="type-badge"
+          *ngFor="let type of data.types"
+          [attr.data-type]="type.type.name"
+        >
+          {{ type.type.name | titlecase }}
+        </span>
+      </div>
+    </div>
+
+    <div class="pokemon-image-container">
+      <div class="pokeball-bg"></div>
+      <img
+        [src]="data.sprites.front_default"
+        alt="{{ data.name }}"
+        class="pokemon-image"
+      />
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <mat-icon class="info-icon">height</mat-icon>
+        <div class="info-label">Altura</div>
+        <div class="info-value">{{ data.height / 10 }}m</div>
+      </div>
+      <div class="info-card">
+        <mat-icon class="info-icon">monitor_weight</mat-icon>
+        <div class="info-label">Peso</div>
+        <div class="info-value">{{ data.weight / 10 }}kg</div>
+      </div>
+      <div class="info-card">
+        <mat-icon class="info-icon">star</mat-icon>
+        <div class="info-label">Exp. Base</div>
+        <div class="info-value">{{ data.base_experience }}</div>
+      </div>
+    </div>
+
+    <div class="section abilities-section">
+      <h3 class="section-title">
+        <mat-icon>flash_on</mat-icon>
+        Habilidades
+      </h3>
+      <div class="abilities-container">
+        <div class="ability-chip" *ngFor="let ability of data.abilities">
+          {{ ability.ability?.name | titlecase }}
+        </div>
+      </div>
+    </div>
+
+    <div class="section stats-section">
+      <h3 class="section-title">
+        <mat-icon>bar_chart</mat-icon>
+        Estadísticas Base
+      </h3>
+      <div class="stats-container">
+        <div class="stat-row" *ngFor="let stat of data.stats">
+          <div class="stat-name">{{ getStatName(stat.stat.name) }}</div>
+          <div class="stat-value">{{ stat.base_stat }}</div>
+          <div class="stat-bar-container">
+            <div
+              class="stat-bar"
+              [style.width.%]="getStatPercentage(stat.base_stat)"
+              [attr.data-stat]="stat.stat.name"
+            >
+              <div class="stat-bar-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

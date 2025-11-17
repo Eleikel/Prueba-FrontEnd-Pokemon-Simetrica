@@ -1,0 +1,61 @@
+<div class="favorites-container">
+  <button mat-icon-button class="back-button" routerLink="/pokemon">
+    <mat-icon>arrow_back</mat-icon>
+  </button>
+  <div class="favorites-header">
+    <h2 class="favorites-title" *ngIf="favorites.length">
+      <mat-icon>favorite</mat-icon>
+      Mis Favoritos
+    </h2>
+    <p class="favorites-subtitle">{{ favorites.length }} Pokémon guardados</p>
+  </div>
+
+  <div class="favorites-grid">
+    <mat-card
+      *ngFor="let fav of favorites"
+      class="pokemon-card"
+      (click)="openPokemonDetails(fav)"
+    >
+      <div class="card-image-container">
+        <div class="image-background"></div>
+        <img [src]="fav.image" [alt]="fav.name" class="pokemon-card-image" />
+      </div>
+
+      <mat-card-content class="card-content">
+        <h3 class="pokemon-card-name">{{ fav.name | titlecase }}</h3>
+        <div class="pokemon-alias">
+          <mat-icon class="alias-icon">label</mat-icon>
+          <span>{{ fav.alias }}</span>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions class="card-actions" (click)="$event.stopPropagation()">
+        <button
+          mat-mini-fab
+          color="warn"
+          [routerLink]="['/favoritos/editar', fav.id]"
+          matTooltip="Editar alias"
+          class="action-button edit-button"
+        >
+          <mat-icon>edit</mat-icon>
+        </button>
+
+        <button
+          mat-mini-fab
+          color="primary"
+          (click)="remove(fav.id)"
+          matTooltip="Eliminar de favoritos"
+          class="action-button delete-button"
+        >
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <div *ngIf="favorites.length === 0" class="empty-state">
+    <mat-icon class="empty-icon">heart_broken</mat-icon>
+    <h3>No tienes favoritos aún</h3>
+    <p>Agrega tus Pokémon favoritos para verlos aquí</p>
+  </div>
+</div>

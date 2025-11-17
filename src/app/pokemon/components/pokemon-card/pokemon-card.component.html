@@ -1,0 +1,32 @@
+<mat-card appearance="outlined" (click)="openDetails()">
+  <mat-card-header class="card-header">
+    <mat-card-title class="pokemon-title" [class.fav-name]="isFavorite">
+      {{ pokemon.name | titlecase }}
+    </mat-card-title>
+  </mat-card-header>
+
+  <div class="image-container">
+    <img
+      mat-card-image
+      class="pokemon-img"
+      [src]="pokemon.image"
+      [alt]="pokemon.name"
+    />
+  </div>
+
+  <mat-card-actions class="actions">
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="onToggleFavorite($event)"
+      [attr.aria-pressed]="isFavorite"
+      [ngClass]="{ 'fav-button': isFavorite }"
+      class="action-btn"
+    >
+      <mat-icon>{{ isFavorite ? "favorite" : "favorite_border" }}</mat-icon>
+      <span class="btn-text">{{
+        isFavorite ? "En favoritos" : "Agregar"
+      }}</span>
+    </button>
+  </mat-card-actions>
+</mat-card>
